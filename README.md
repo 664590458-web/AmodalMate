@@ -4,15 +4,6 @@ Hongxing Fan, Zhe Huang, Xiaofan Wang, Chaoyan Hu, Lu Sheng
 
 AmodalMate reconstructs an occluded mechanical part from an image and fits it to a complete mating part without access to the annotated pose. Four agents handle image completion, mesh reconstruction, assembly and independent review.
 
-## Code
-
-| Part of the method | Source |
-| --- | --- |
-| Four-agent workflow | [Role instructions](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/four_agent_v1/workflow_context_v1.py) · [Controller loop](runtime/core/pipeline_core/execution_loop.py) |
-| Image completion | [MM prompt builder](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/four_agent_v1/mm_prompting.py) · [Inpainting](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/generation.py#L9) |
-| 3D reconstruction | [TRELLIS generation](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/generation.py#L50) · [Solid preparation](runtime/core/pipeline_core/solid_preparation.py) |
-| Mating-guided assembly | [Interface repair review](runtime/core/pipeline_core/staged_repair.py) · [Pose search](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/four_agent_v1/assembly_compute_v1.py#L159) · [Final visual review](runtime/core/pipeline_core/assembly_display.py) |
-
 ## Installation
 
 From a writable checkout on Linux x86-64, use Python 3.10, Git, `bwrap` (bubblewrap), a C++ compiler, `nvidia-smi` and the CUDA 12.4 development toolkit (`nvcc`). Each assigned GPU needs at least 39,000 MiB of memory. Solidification also uses host RAM; its worker limit is 128 GiB.
@@ -37,6 +28,15 @@ python3.10 main.py --send
 On first use this installs the [pinned dependencies](tools/install.py), prepares the example, starts the workers, runs preflight and launches all four agents in one terminal. **`--send` authorizes paid controller requests** under the [configured limits](configs/example_defaults.json). The default memory is empty; append `--starter` to use the [four starter notes](configs/starter_memory.json). After an accepted run, the command prints the path to the delivery manifest listing the final `assembly.glb`.
 
 To install without preparing a task or calling the API, use `python3.10 main.py --install-only`. A subsequent launch reuses the installation. The launcher does not overwrite or replay a previous task. See [troubleshooting](docs/troubleshooting.md) if installation or inference stops.
+
+## Code
+
+| Part of the method | Source |
+| --- | --- |
+| Four-agent workflow | [Role instructions](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/four_agent_v1/workflow_context_v1.py) · [Controller loop](runtime/core/pipeline_core/execution_loop.py) |
+| Image completion | [MM prompt builder](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/four_agent_v1/mm_prompting.py) · [Inpainting](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/generation.py#L9) |
+| 3D reconstruction | [TRELLIS generation](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/generation.py#L50) · [Solid preparation](runtime/core/pipeline_core/solid_preparation.py) |
+| Mating-guided assembly | [Interface repair review](runtime/core/pipeline_core/staged_repair.py) · [Pose search](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/four_agent_v1/assembly_compute_v1.py#L159) · [Final visual review](runtime/core/pipeline_core/assembly_display.py) |
 
 ## Acknowledgments
 
