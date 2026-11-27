@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "methods": [
+    {
+      "owner": "mm", "stages": ["mm"], "record_kind": "method", "tags": ["visible_geometry", "seam"],
+      "description": "Check visible pixels at the edge of an occlusion before reviewing the proposed completion.",
+      "conditions": "The observed image, mask and completed image are available in the same crop.",
+      "procedure": "Compare unmasked contours on both sides of the mask. Separate a changed visible edge from uncertainty about the hidden surface.",
+      "exclusions": "Do not treat a smooth continuation as evidence for an unseen hole or use the mating part to fill the occlusion."
+    },
+    {
+      "owner": "trellis", "stages": ["cleanup", "solid"], "record_kind": "method", "tags": ["mesh_topology", "repair_preservation"],
+      "description": "Compare the source mesh and proposed solid in matching views before accepting a repair.",
+      "conditions": "The current cleanup and solid attempts have inspection images of the same part.",
+      "procedure": "Compare silhouettes first, then zoom in on recesses, bridges and openings. Record any wall added across an opening even if the new mesh passes topology checks.",
+      "exclusions": "Watertightness alone does not establish that the repaired part preserved the source shape."
+    },
+    {
+      "owner": "assembly", "stages": ["candidates", "assembly"], "record_kind": "method", "tags": ["target_identity", "static_fit"],
+      "description": "Distinguish a wrong interface from a poor placement of a plausible interface.",
+      "conditions": "Current views of both parts support a candidate relation, but a trial pose shows interference.",
+      "procedure": "Identify the interfering surfaces in an interface close-up and check their relation in an overall view. Record whether the evidence contradicts the interface choice or only the current pose.",
+      "exclusions": "Do not infer a correct pose from contact alone or remove material just to clear a collision."
+    },
+    {
+      "owner": "global", "stages": [], "record_kind": "method", "tags": ["handoff", "artifact_provenance"],
+      "description": "Check that the whole-assembly view and the interface close-up both refer to the handed-off artifact.",
+      "conditions": "A specialist has submitted an assembly for independent review.",
+      "procedure": "Match the selected attempt and artifact identity, then compare placement in both views. If a critical surface is hidden, request evidence for that surface rather than relying on the earlier verdict.",
+      "exclusions": "An exported model or a previous review of a different attempt is not acceptance."
+    }
+  ]
+}

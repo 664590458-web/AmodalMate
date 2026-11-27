@@ -1,0 +1,3 @@
+# Extra CPU dependency for the solid worker's voxel-to-mesh extraction (Python 3.10).
+scikit-image==0.25.2
+lazy-loader==0.4

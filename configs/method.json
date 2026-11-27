@@ -1,0 +1,15 @@
+{
+  "initial_seed": 42,
+  "initial_MM_steps": 28,
+  "cascade": "512_to_1024",
+  "GT_for_prediction": false,
+  "B_immutable": true,
+  "evaluation_memory_manifest_sha256": "9c873405824d2989e2246219fb15ef12acfafc59a57539eb9cdb910750ddcecc",
+  "research_limits_not_authorization": {
+    "model_requests": 600,
+    "reported_tokens": 24000000,
+    "elapsed_seconds": 43200,
+    "mm_attempts": 6,
+    "trellis_attempts": 8
+  }
+}

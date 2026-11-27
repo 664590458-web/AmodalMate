@@ -1,0 +1,29 @@
+{
+  "id": "joint_set_15918",
+  "case_id": "cvpr_stable_15918_20261106_v1",
+  "attachment_type": "noncircular_socket",
+  "source_split": "train",
+  "source_sha256": {
+    "joint_set_15918.json": "3774432d3d187a21b44c591e4ab1ebaf9ac777d3c720bc753ca119189c23b7f2",
+    "21725_235035b6_0025_1.obj": "083387085ff8f1349eb41a0f5a9efe5503b186e4779adbac8f4f8c1d9953ca7c",
+    "21725_235035b6_0025_1.json": "a56e56b8218a199ffc3a6ab6a03857f82840c9dd1e4fdaea7c05dd6a48e4375c",
+    "21725_235035b6_0031_2.obj": "c05f3224992bb40b91a6dba6083e3288c13b5e7f5a153b5a19f89a00e10f47c7",
+    "21725_235035b6_0031_2.json": "c550756b96abb8691f9414189f3135c2a90418c35e659f2eb61939d44e5cbb83"
+  },
+  "input_sha256": {
+    "A": {
+      "A_occluded.png": "9b9cdf78af81b7b49ab483672eefc81a9441459e2fe69d68d72d7f57fafe5a48",
+      "A_visible_mask.png": "d8aaace455e0ddc6bd3479a6ba479afc3054429f3224a1c735b1f7072332de4f",
+      "A_visible_white.png": "0b57e41536ab115be0902348d8f86827f82e271cdab571a3e7e04b5178292130",
+      "camera.json": "41ea0c3489399e6eb825f08b72ec1d4be59d695ff06a28533278f2565bef9dea",
+      "observation.json": "bbba76b859bd96a2be9f1ac3fde1f809acf3447bee0c33643b7b36e375ecd641",
+      "occluder_mask.png": "096eba41e166463fb277aa7718204b4dbf704c6609c34a72b3b896e91556cf97",
+      "prompt.txt": "54fb91ccb5a62188018f9dc2f634b02d427c62a2b89526949be3666bf92522a3",
+      "trellis_crop_override.json": "97fc62fa07358f960845b720229158961035cac42c600ea7c6d3030c0ed028b8"
+    },
+    "B": {
+      "B_full.ply": "bbce13f975965ceab8d3f16c253ffb1beb02054c9e69267f4e11920c17f0abcb",
+      "B_reference.json": "9703300420b022334ad7f94a26e3e990f4bb311ddb687e46136ccbf9ffa6d9d0"
+    }
+  }
+}

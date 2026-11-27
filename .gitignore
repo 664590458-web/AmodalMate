@@ -1,0 +1,41 @@
+.env
+.env.*
+!.env.example
+.venv*/
+__pycache__/
+*.py[cod]
+work/
+weights/
+data/
+*.safetensors
+*.key
+*.pem
+**/runs/
+**/batches/
+**/cache/
+**/resident_pool_v1/
+*.pt
+*.ckpt
+*.glb
+*.ply
+*.obj
+/runtime/native/vendor/mm/FLUX-Controlnet-Inpainting/
+/runtime/native/vendor/python/
+/runtime/native/vendor/trellis2/
+
+# Locally supplied files used to verify historical recovery policies
+/runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/four_agent_v1/ops/continue_after_mm_fix_v1.py
+/runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/four_agent_v1/ops/continue_legacy_runtime_v1.py
+
+/runtime/native/experiments/interface_batch_v2/repair_vendor/
+
+# Generated deliveries and local experiment records (not release assets)
+**/delivery/
+*.log
+*.npz
+**/api_ledger.json
+**/memory_policy.json
+# Per-case previews, operator records, and optional native HTTP packages
+**/selection/*_preview/
+**/four_agent_v1/reports/
+**/four_agent_v1/vendor/controller_http/

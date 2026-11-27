@@ -1,0 +1,31 @@
+{
+  "resource_limits": {
+    "model_requests": 600,
+    "reported_tokens": 24000000,
+    "elapsed_seconds": 43200,
+    "mm_attempts": 6,
+    "trellis_attempts": 8
+  },
+  "execution": {
+    "worker_seconds": 900,
+    "inspection_seconds": 600,
+    "diagnostic_seconds": 360,
+    "generation_seconds": 1800,
+    "worker_memory_gib": 32,
+    "heartbeat_seconds": 10,
+    "request_resumes": 1,
+    "cooldown_seconds": 30,
+    "launch_retries": 1,
+    "case_exit_grace_seconds": 60,
+    "minimum_free_disk_gib": 10,
+    "service_wait_seconds": 600
+  },
+  "workflow_scheduling": {
+    "first_slice_seconds": 0,
+    "recovery_slice_seconds": 0,
+    "local_program_revisions": 6,
+    "delivery_retries": 4,
+    "request_resumes": 8,
+    "inspection_seconds": 1800
+  }
+}

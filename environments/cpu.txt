@@ -1,0 +1,8 @@
+# Python 3.10, Linux. Sufficient for the single example's input preparation.
+numpy==2.2.6
+scipy==1.15.3
+trimesh==5.1.0
+networkx==3.4.2
+Pillow==12.3.0
+numba==0.67.0
+llvmlite==0.49.0
