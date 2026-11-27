@@ -16,6 +16,14 @@ python tools/prepare_case.py --data /path/to/j1.0.0/joint --output work/15918
 python tools/check.py inputs work/15918
 ```
 
+## Model downloads
+
+| Worker | What to download |
+| --- | --- |
+| MM | The full [FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev) and [ControlNet Inpainting](https://huggingface.co/alimama-creative/FLUX.1-dev-Controlnet-Inpainting-Beta) snapshots, in separate directories. |
+| TRELLIS | From [TRELLIS.2-4B](https://huggingface.co/microsoft/TRELLIS.2-4B), save `pipeline.json` as `official_pipeline.json` at the weights root and the four shape/flow checkpoint pairs under `trellis2/ckpts/`. From [TRELLIS-image-large](https://huggingface.co/microsoft/TRELLIS-image-large), put the `ss_dec_conv3d_16l8_fp16` pair under `trellis1/ckpts/` at the same root. |
+| DINO | [DINOv3 ViT-L/16](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m): `config.json` and `model.safetensors`. |
+
 ## Weight manifests
 
 - [TRELLIS and DINO](../configs/geometry_weights.json): paths are relative to `AMODAL_MATE_TRELLIS_DIR` and `AMODAL_MATE_DINO_DIR`.
@@ -24,7 +32,7 @@ python tools/check.py inputs work/15918
 
 ### Optional: diagnose loading errors
 
-If a worker cannot load its model, run the relevant check from the repository root after setting the paths in the [README](../README.md#installation). These commands compare local files against the manifests without loading a model; you can skip them during normal setup.
+If a worker cannot load its model, run the relevant check from the repository root with the relevant path variables exported in your shell (`tools/check.py` does not read `.env`). These commands compare local files against the manifests without loading a model; you can skip them during normal setup.
 
 ```bash
 python tools/check.py mm-weights        # FLUX and ControlNet checkpoints
