@@ -1,4 +1,4 @@
-# Python 3.10; torch 2.6.0+cu124. Native extensions are separate (see docs/installation.md).
+# Python 3.10; torch 2.6.0+cu124. Native extensions are separate (see README.md, Installation).
 easydict==1.13
 einops==0.8.2
 huggingface_hub==0.36.2

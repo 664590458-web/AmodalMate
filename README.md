@@ -2,7 +2,18 @@
 
 Hongxing Fan, Zhe Huang, Xiaofan Wang, Chaoyan Hu, Lu Sheng
 
-AmodalMate reconstructs an occluded mechanical part from an image and fits it to a complete mating part without access to the annotated pose. Four agents handle image completion, mesh reconstruction, assembly and independent review. See [agent roles and prompts](docs/prompts.md).
+AmodalMate reconstructs an occluded mechanical part from an image and fits it to a complete mating part without access to the annotated pose. Four agents handle image completion, mesh reconstruction, assembly and independent review.
+
+## Code
+
+| Part of the method | Source |
+| --- | --- |
+| Four-agent workflow | [Role instructions](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/four_agent_v1/workflow_context_v1.py) · [Controller loop](runtime/core/pipeline_core/execution_loop.py) |
+| Image completion | [MM prompt builder](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/four_agent_v1/mm_prompting.py) · [Inpainting](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/generation.py#L9) |
+| 3D reconstruction | [TRELLIS generation](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/generation.py#L50) · [Solid preparation](runtime/core/pipeline_core/solid_preparation.py) |
+| Mating-guided assembly | [Interface repair review](runtime/core/pipeline_core/staged_repair.py) · [Pose search](runtime/native/experiments/mating_constraints_pilot_v1/agent_pilot_v1/stage_supervisor_v1/four_agent_v1/assembly_compute_v1.py#L159) · [Final visual review](runtime/core/pipeline_core/assembly_display.py) |
+
+To run the code, follow [installation](#installation) and [inference](#run-the-included-assembly-example) below.
 
 ## Installation
 
@@ -71,7 +82,7 @@ Download the [Fusion 360 Gallery raw joint archive](https://fusion-360-gallery-d
 | TRELLIS | From [TRELLIS.2-4B](https://huggingface.co/microsoft/TRELLIS.2-4B), save `pipeline.json` as `official_pipeline.json` at the weights root and the four shape/flow checkpoint pairs under `trellis2/ckpts/`. From [TRELLIS-image-large](https://huggingface.co/microsoft/TRELLIS-image-large), put the `ss_dec_conv3d_16l8_fp16` pair under `trellis1/ckpts/` at the same root. |
 | DINO | [DINOv3 ViT-L/16](https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m): `config.json` and `model.safetensors`. |
 
-Set the local paths below. Set each worker to the GPU index you want to use. The example below shares GPU 0: MM and TRELLIS load on demand and release the device after each generation. Assign different indices to keep the models resident on separate GPUs. The assembly command and all four agents are the same in either case. This local file is shared by the two terminals; **do not put API credentials in it**. The [file list](docs/resources.md#weight-manifests) gives the exact checkpoint names.
+Set your local paths and assign a GPU index to each worker. The example below shares GPU 0: MM and TRELLIS load on demand and release the device after each generation. Assign different indices to keep the models resident on separate GPUs. The assembly command and all four agents are the same in either case. This local file is shared by the two terminals; **do not put API credentials in it**. The [file list](docs/resources.md#weight-manifests) gives the exact checkpoint names.
 
 ```bash
 cat > work/paths.sh <<'PATHS'
@@ -117,7 +128,7 @@ After preflight passes, check the [request and token limits](configs/example_def
 python -B tools/run_single_case.py "$TASK" --send
 ```
 
-After the controller exits, stop the workers in Terminal 1. The `run` field in `task.json` gives the run directory. For a completed run, its `delivery/manifest.json` identifies the accepted `assembly.glb`; intermediate attempts may also contain meshes. See [troubleshooting](docs/installation.md) if a run stops early.
+After the controller exits, stop the workers in Terminal 1. The `run` field in `task.json` gives the run directory. For a completed run, its `delivery/manifest.json` identifies the accepted `assembly.glb`; intermediate attempts may also contain meshes. See [troubleshooting](docs/troubleshooting.md) if a run stops early.
 
 ## Acknowledgments
 
