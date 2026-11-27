@@ -36,7 +36,7 @@ class ExampleReleaseTests(unittest.TestCase):
             save(inventory, dict(version=example.VERSION, files={file: digest(code)}))
             inputs = {"A": {"image": "fixture"}, "B": {"mesh": "fixture"}}
             save(
-                root / "examples/15918/case.json",
+                root / "configs/example_case.json",
                 dict(id="joint_set_15918", case_id="sample", input_sha256=inputs),
             )
             run = native / "runs/test_v1"

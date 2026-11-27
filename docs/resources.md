@@ -2,7 +2,7 @@
 
 ## Input example
 
-Download the raw `j1.0.0.7z` archive from the [Fusion 360 Gallery assembly dataset](https://github.com/AutodeskAILab/Fusion360GalleryDataset); the [raw archive](https://fusion-360-gallery-dataset.s3.us-west-2.amazonaws.com/assembly/j1.0.0/j1.0.0.7z) used here has SHA-256 `001616cbaf684ced4ddb962280435d1a30351dfd3fe217bfa0b9b4fc720a3c59`. Pass the extracted `joint` directory to the preparer. It must contain the joint JSON (`joint_set_15918.json`) and the matching body files listed in the example manifest. The preprocessed pickle archive is not needed. See the [dataset terms](https://github.com/AutodeskAILab/Fusion360GalleryDataset/blob/master/LICENSE.md). No data license is granted by this repository.
+Download the raw `j1.0.0.7z` archive from the [Fusion 360 Gallery assembly dataset](https://github.com/AutodeskAILab/Fusion360GalleryDataset); the [raw archive](https://fusion-360-gallery-dataset.s3.us-west-2.amazonaws.com/assembly/j1.0.0/j1.0.0.7z) used here has SHA-256 `001616cbaf684ced4ddb962280435d1a30351dfd3fe217bfa0b9b4fc720a3c59`. Pass the extracted `joint` directory to the preparer. It must contain the joint JSON (`joint_set_15918.json`) and the matching body files listed in the [example configuration](../configs/example_case.json). The preprocessed pickle archive is not needed. See the [dataset terms](https://github.com/AutodeskAILab/Fusion360GalleryDataset/blob/master/LICENSE.md). No data license is granted by this repository.
 
 ### Optional CPU input check
 

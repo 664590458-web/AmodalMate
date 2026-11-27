@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLE = ROOT / 'examples/15918/case.json'
+EXAMPLE = ROOT / 'configs/example_case.json'
 
 
 def digest(path):

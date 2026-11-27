@@ -44,7 +44,7 @@ def scope(run, batch):
         raise ValueError("Unexpected single-case location")
     plan = read(batch / "plan.json")
     spec = read(run / "spec.json")
-    sample = read(CHECKOUT / "examples/15918/case.json")
+    sample = read(CHECKOUT / "configs/example_case.json")
     if (
         len(plan["cases"]) != 1
         or plan["cases"][0]["source_joint"] != sample["id"]
